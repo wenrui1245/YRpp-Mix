@@ -1,6 +1,8 @@
 #pragma once
 
 #include <AbstractClass.h>
+
+#include <ASMMacros.h>
 #include <EventClass.h>
 
 class TechnoClass;
@@ -40,6 +42,13 @@ public:
 	static void __cdecl DrawAllForeground()
 		JMP_STD(0x63B150);
 
+
+	// Runs the game's constructor over already-allocated storage.
+	static PlanningNodeClass* Construct(void* pMemory, int field18)
+	{
+		return reinterpret_cast<PlanningNodeClass* (__thiscall*)(void*, int)>(0x633CC0u)(pMemory, field18);
+	}
+
 	//===========================================================================
 	//===== Properties ==========================================================
 	//===========================================================================
@@ -62,6 +71,21 @@ class PlanningTokenClass
 {
 public:
 	DEFINE_REFERENCE(DynamicVectorClass<PlanningTokenClass*>, Array, 0xAC4C78u)
+
+	DEFINE_REFERENCE(DynamicVectorClass<EventClass*>, PendingEvents, 0xAC4B48u)
+	DEFINE_REFERENCE(DynamicVectorClass<TechnoClass*>, ActiveRouteOwners, 0xAC4C40u)
+	DEFINE_ARRAY_REFERENCE(int, [24], HouseRouteCounts, 0xAC4B84u)
+
+
+	// Deletes planning tokens and clears route bookkeeping.
+	static void ClearAll()
+		{ JMP_STD(0x6370B0u); }
+
+	// Runs the game's constructor over already-allocated storage.
+	static PlanningTokenClass* Construct(void* pMemory, TechnoClass* pOwnerUnit)
+	{
+		return reinterpret_cast<PlanningTokenClass* (__thiscall*)(void*, TechnoClass*)>(0x635F20u)(pMemory, pOwnerUnit);
+	}
 
 	//===========================================================================
 	//===== Properties ==========================================================
