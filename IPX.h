@@ -2,6 +2,12 @@
 
 #include <ASMMacros.h>
 
+struct NetNodeType
+{
+	unsigned char Value[6];
+};
+static_assert(sizeof(NetNodeType) == 6);
+
 class IPXAddressClass
 {
 public:
