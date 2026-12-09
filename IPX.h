@@ -43,4 +43,6 @@ public:
 
 	unsigned char NetworkNumber[4];
 	unsigned char NodeAddress[6];
+	unsigned char Padding[2]; // The engine copies the address as 12 bytes.
 };
+static_assert(sizeof(IPXAddressClass) == 12);
